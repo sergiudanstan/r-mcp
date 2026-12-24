@@ -6,7 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-24
+
 ### Changed
+- README architecture, release navigation, and test/security boundaries.
 - Migrated to the MCP Python SDK 2.x: `FastMCP` is now `MCPServer`
   (`mcp.server.mcpserver`). The dependency is `mcp>=2,<3`; SDK 1.x is no longer supported.
 

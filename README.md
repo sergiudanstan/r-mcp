@@ -3,7 +3,9 @@
 [![CI](https://github.com/sergiudanstan/r-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/sergiudanstan/r-mcp/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/sergiudanstan/r-mcp/actions/workflows/codeql.yml/badge.svg)](https://github.com/sergiudanstan/r-mcp/actions/workflows/codeql.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/sergiudanstan/r-mcp/badge)](https://scorecard.dev/viewer/?uri=github.com/sergiudanstan/r-mcp)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/sergiudanstan/r-mcp)](https://github.com/sergiudanstan/r-mcp/releases/latest)
+
+[Install](#installation) · [62 tools](#features--62-tools) · [Examples](#examples) · [Development](#development) · [Security](SECURITY.md)
 
 An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that lets AI assistants execute R code, create visualizations, analyze data, and manage packages — all through a local Rscript CLI.
 
@@ -152,7 +154,7 @@ brew install r
 ```bash
 git clone https://github.com/sergiudanstan/r-mcp.git
 cd r-mcp
-pip install -e .
+python -m pip install -e .
 ```
 
 ## Usage
@@ -182,6 +184,16 @@ python -m r_mcp
 The server communicates over stdio using the MCP protocol.
 
 ## How It Works
+
+```mermaid
+flowchart LR
+    A[MCP client] --> B[Server / validated tool arguments]
+    B --> C[Rscript subprocess]
+    C --> D[Workspace outputs and console result]
+    D --> E[Structured MCP response]
+```
+
+This is a local R execution bridge, not a remote execution sandbox. Use synthetic data for smoke tests and keep confidential datasets out of tool outputs unless their disclosure to the connected client is authorized.
 
 The server wraps the `Rscript --vanilla` CLI. Each tool call spawns a fresh R session, executes the code, and returns structured JSON results. Code is wrapped in `tryCatch` for clean error reporting.
 
@@ -238,6 +250,8 @@ t.test(x, y, alternative = "two.sided")
 Use `get_data_summary` with a file path to get dimensions, column types, summary statistics, and a preview.
 
 ## Development
+
+The full regression suite includes real `Rscript` calls using synthetic data, not provider requests. Set `REQUIRE_R=1` to make the binary mandatory in CI rather than silently skipping those tests.
 
 ```bash
 pip install -e ".[dev]"
